@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="דף קישורים אישי עם חיפוש וסינון לפי קטגוריה">
+  <title>הקישורים שלי</title>
+  <link rel="icon" href="data:,">
+  <!-- Applies the saved theme before first paint, so the page does not flash. -->
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="title-row">
+      <h1>הקישורים שלי</h1>
+      <span class="mock-label">נתוני דמה</span>
+    </div>
+    <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false">
+      <span>מצב כהה</span>
+      <span class="switch-track" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="search-label" for="search">חיפוש</label>
+      <input id="search" type="search" placeholder="חיפוש לפי כותרת או תיאור" autocomplete="off">
+      <div class="categories" id="categories" role="group" aria-label="סינון לפי קטגוריה"></div>
+    </div>
+
+    <p class="status" id="status" role="status">טוען קישורים…</p>
+    <ul class="cards" id="cards"></ul>
+    <noscript><p>כדי לראות את הקישורים צריך להפעיל JavaScript בדפדפן.</p></noscript>
+  </main>
+</body>
+</html>

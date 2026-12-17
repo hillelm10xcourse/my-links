@@ -1,0 +1,199 @@
+/* Each color is light-dark(light value, dark value); color-scheme picks one.
+   Without a saved choice the page follows the system setting. */
+:root {
+  color-scheme: light dark;
+  --accent: light-dark(#0f7663, #6fd3bd);
+  --on-accent: light-dark(#ffffff, #0c211d);
+  --bg: light-dark(#f3f6f5, #121817);
+  --surface: light-dark(#ffffff, #1c2523);
+  --text: light-dark(#17211f, #e8efed);
+  --muted: light-dark(#53625e, #a3b3af);
+  --border: light-dark(#d3ddda, #33413e);
+  --control-border: light-dark(#7b8a86, #74857f);
+  --mock-bg: light-dark(#ffe9b0, #4a3a10);
+  --mock-text: light-dark(#553c00, #ffe2a0);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0 auto;
+  max-width: 68rem;
+  padding: 1.5rem 1rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header */
+.page-header,
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.page-header {
+  justify-content: space-between;
+  margin-block-end: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 6vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.mock-label {
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.4rem;
+  background: var(--mock-bg);
+  color: var(--mock-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.switch-track {
+  display: flex;
+  width: 2.75rem;
+  height: 1.5rem;
+  padding: 0.2rem;
+  border-radius: 1rem;
+  background: var(--control-border);
+}
+
+.switch-track::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+[aria-checked="true"] .switch-track {
+  justify-content: flex-end;
+  background: var(--accent);
+}
+
+/* Search and categories */
+.search-label {
+  display: block;
+  margin-block-end: 0.3rem;
+  font-weight: 600;
+}
+
+#search {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--control-border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+#search::placeholder { color: var(--muted); opacity: 1; }
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.85rem;
+}
+
+.category-button,
+.copy-button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--control-border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.category-button:hover,
+.copy-button:hover { border-color: var(--accent); }
+
+.category-button[aria-pressed="true"],
+.copy-button.copied {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.status {
+  margin-block: 1.25rem 0.75rem;
+  color: var(--muted);
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.card a { color: var(--accent); }
+.card h2 a { text-decoration: none; }
+.card h2 a:hover { text-decoration: underline; }
+
+.card-category {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.card-description { margin: 0.5rem 0; }
+
+.card-url {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.copy-button {
+  min-width: 7rem;
+  margin-block-start: auto;
+}
