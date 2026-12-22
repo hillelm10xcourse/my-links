@@ -1,0 +1,393 @@
+:root {
+  --accent: #0071e3;
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --nav: rgba(251, 251, 253, 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #2997ff;
+    --bg: #000000;
+    --card: #1c1c1e;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --nav: rgba(22, 22, 23, 0.8);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--nav);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.nav-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+
+.logo {
+  font-weight: 600;
+  margin-right: auto;
+}
+
+.nav a {
+  color: var(--text);
+  opacity: 0.8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+/* Hero */
+.hero {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 64px 20px 24px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.hero h1 span,
+section h2 span {
+  color: var(--muted);
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Sections */
+section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px 0;
+}
+
+section h2 {
+  font-size: clamp(22px, 3.5vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* Product card */
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 28px 20px 24px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+
+.art {
+  font-size: 72px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.unit {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.price {
+  font-size: 17px;
+  margin: 12px 0 16px;
+}
+
+.buy {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 20px;
+  border-radius: 980px;
+}
+
+.buy:hover {
+  filter: brightness(1.1);
+}
+
+.buy.added {
+  background: #34c759;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Bag button in nav */
+.bag-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bag-count {
+  font-size: 11px;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 9px;
+  background: var(--muted);
+  color: #fff;
+  text-align: center;
+  padding: 0 5px;
+}
+
+.bag-count.has-items {
+  background: var(--accent);
+}
+
+/* Bag panel */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 20;
+}
+
+.bag {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 100%);
+  background: var(--card);
+  color: var(--text);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+  animation: slide-in 0.25s ease;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.bag-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.bag-head h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.bag-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.bag-empty {
+  padding: 20px;
+  color: var(--muted);
+}
+
+.bag-items {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px;
+}
+
+.bag-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "art info line"
+    "art qty  line";
+  gap: 4px 12px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.bag-art {
+  grid-area: art;
+  font-size: 36px;
+}
+
+.bag-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bag-info strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bag-info small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.qty {
+  grid-area: qty;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.qty button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.qty button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bag-line {
+  grid-area: line;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.bag-foot {
+  padding: 20px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.bag-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.checkout {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.checkout:hover {
+  filter: brightness(1.1);
+}
+
+.bag-msg {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Footer */
+.footer {
+  max-width: 1000px;
+  margin: 64px auto 0;
+  padding: 20px;
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .card {
+    padding: 20px 12px;
+  }
+  .art {
+    font-size: 56px;
+  }
+}

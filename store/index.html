@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantry — Basic Foods</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="logo">Pantry</span>
+      <a href="#produce">Produce</a>
+      <a href="#dairy">Dairy &amp; Eggs</a>
+      <a href="#pantry">Pantry</a>
+      <a href="#bakery">Bakery</a>
+      <button class="bag-toggle" type="button" aria-label="Open bag">
+        🛍️ <span class="bag-count" id="bag-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="bag" id="bag" aria-label="Your bag" hidden>
+    <div class="bag-head">
+      <h2>Your Bag</h2>
+      <button class="bag-close" type="button" aria-label="Close bag">✕</button>
+    </div>
+    <p class="bag-empty" id="bag-empty">Your bag is empty.</p>
+    <ul class="bag-items" id="bag-items"></ul>
+    <div class="bag-foot">
+      <div class="bag-total">
+        <span>Total</span>
+        <span id="bag-total">$0.00</span>
+      </div>
+      <button class="checkout" type="button" id="checkout">Check Out</button>
+      <p class="bag-msg" id="bag-msg"></p>
+    </div>
+  </aside>
+
+  <header class="hero">
+    <h1>Store. <span>The simplest way to buy the food you love.</span></h1>
+    <p class="note">Product names follow the Whole Foods Market produce page. Prices are approximate estimates, not live prices.</p>
+  </header>
+
+  <section id="produce">
+    <h2>Produce. <span>Fresh picks, every day.</span></h2>
+    <div class="grid">
+      <article class="card">
+        <div class="art">🍌</div>
+        <h3>Organic Banana</h3>
+        <p class="unit">1 each</p>
+        <p class="price">$0.29</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🥑</div>
+        <h3>Medium Hass Avocado</h3>
+        <p class="unit">1 each</p>
+        <p class="price">$1.49</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🍎</div>
+        <h3>Organic Honeycrisp Apple</h3>
+        <p class="unit">per lb</p>
+        <p class="price">$3.49</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🫐</div>
+        <h3>Organic Blueberries</h3>
+        <p class="unit">1 pint</p>
+        <p class="price">$4.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🍊</div>
+        <h3>Mandarin Clementine</h3>
+        <p class="unit">3 lb bag</p>
+        <p class="price">$5.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🍐</div>
+        <h3>Organic Bosc Pear</h3>
+        <p class="unit">per lb</p>
+        <p class="price">$2.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="dairy">
+    <h2>Dairy &amp; Eggs. <span>The everyday essentials.</span></h2>
+    <div class="grid">
+      <article class="card">
+        <div class="art">🥚</div>
+        <h3>Organic Large Brown Eggs</h3>
+        <p class="unit">12 count</p>
+        <p class="price">$5.49</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🥛</div>
+        <h3>Organic Whole Milk</h3>
+        <p class="unit">half gallon</p>
+        <p class="price">$4.49</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🧈</div>
+        <h3>Unsalted Butter</h3>
+        <p class="unit">16 oz</p>
+        <p class="price">$4.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🧀</div>
+        <h3>Sharp Cheddar Cheese</h3>
+        <p class="unit">8 oz</p>
+        <p class="price">$3.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="pantry">
+    <h2>Pantry. <span>Stock up on the basics.</span></h2>
+    <div class="grid">
+      <article class="card">
+        <div class="art">🍚</div>
+        <h3>Organic Long Grain Brown Rice</h3>
+        <p class="unit">32 oz</p>
+        <p class="price">$3.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🍝</div>
+        <h3>Organic Spaghetti</h3>
+        <p class="unit">16 oz</p>
+        <p class="price">$1.79</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🫒</div>
+        <h3>Extra Virgin Olive Oil</h3>
+        <p class="unit">33.8 fl oz</p>
+        <p class="price">$11.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🍯</div>
+        <h3>Organic Raw Honey</h3>
+        <p class="unit">16 oz</p>
+        <p class="price">$7.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="bakery">
+    <h2>Bakery &amp; Meat. <span>Baked fresh. Raised right.</span></h2>
+    <div class="grid">
+      <article class="card">
+        <div class="art">🍞</div>
+        <h3>Organic Whole Wheat Bread</h3>
+        <p class="unit">24 oz loaf</p>
+        <p class="price">$3.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🥐</div>
+        <h3>Butter Croissant</h3>
+        <p class="unit">1 each</p>
+        <p class="price">$2.49</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+      <article class="card">
+        <div class="art">🍗</div>
+        <h3>Boneless Chicken Breast</h3>
+        <p class="unit">per lb</p>
+        <p class="price">$6.99</p>
+        <button class="buy" type="button">Add to Bag</button>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Demo store. Prices are estimates for display only.</p>
+  </footer>
+
+  <script src="./cart.js"></script>
+</body>
+</html>
