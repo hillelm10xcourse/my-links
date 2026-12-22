@@ -22,7 +22,11 @@ function load() {
 }
 
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // Storage unavailable: the bag still works until the page is closed.
+  }
 }
 
 function money(n) {
