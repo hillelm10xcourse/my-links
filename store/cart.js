@@ -99,7 +99,27 @@ function changeQty(index, delta) {
   items[index].qty += delta;
   if (items[index].qty <= 0) items.splice(index, 1);
   save();
-  render();
+  // Search: show only products whose name matches, and hide empty sections.
+const searchEl = document.getElementById("search");
+const noResultsEl = document.getElementById("no-results");
+
+searchEl.addEventListener("input", () => {
+  const term = searchEl.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll("section").forEach((section) => {
+    let inSection = 0;
+    section.querySelectorAll(".card").forEach((card) => {
+      const match = card.querySelector("h3").textContent.toLowerCase().includes(term);
+      card.hidden = !match;
+      if (match) inSection++;
+    });
+    section.hidden = inSection === 0;
+    shown += inSection;
+  });
+  noResultsEl.hidden = shown > 0;
+});
+
+render();
 }
 
 function addFromCard(card) {
@@ -117,7 +137,27 @@ function addFromCard(card) {
     });
   }
   save();
-  render();
+  // Search: show only products whose name matches, and hide empty sections.
+const searchEl = document.getElementById("search");
+const noResultsEl = document.getElementById("no-results");
+
+searchEl.addEventListener("input", () => {
+  const term = searchEl.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll("section").forEach((section) => {
+    let inSection = 0;
+    section.querySelectorAll(".card").forEach((card) => {
+      const match = card.querySelector("h3").textContent.toLowerCase().includes(term);
+      card.hidden = !match;
+      if (match) inSection++;
+    });
+    section.hidden = inSection === 0;
+    shown += inSection;
+  });
+  noResultsEl.hidden = shown > 0;
+});
+
+render();
 }
 
 function openBag() {
@@ -153,6 +193,26 @@ document.getElementById("checkout").addEventListener("click", () => {
   msgEl.textContent = items.length
     ? "This is a demo store, so checkout isn't available."
     : "Add something to your bag first.";
+});
+
+// Search: show only products whose name matches, and hide empty sections.
+const searchEl = document.getElementById("search");
+const noResultsEl = document.getElementById("no-results");
+
+searchEl.addEventListener("input", () => {
+  const term = searchEl.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll("section").forEach((section) => {
+    let inSection = 0;
+    section.querySelectorAll(".card").forEach((card) => {
+      const match = card.querySelector("h3").textContent.toLowerCase().includes(term);
+      card.hidden = !match;
+      if (match) inSection++;
+    });
+    section.hidden = inSection === 0;
+    shown += inSection;
+  });
+  noResultsEl.hidden = shown > 0;
 });
 
 render();

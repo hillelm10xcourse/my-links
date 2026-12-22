@@ -4,23 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apple Store — Basic Foods</title>
-  <meta name="claude:search" content="A demo online grocery store styled like a clean, minimal tech-company store. Shoppers browse 17 basic foods such as bananas, eggs, milk, bread and rice, each shown with emoji clipart, size and an estimated price, and add them to a shopping bag with quantities and a total. White rounded product cards on a light gray page, with a slide-out bag panel.">
+  <meta name="claude:search" content="A demo online grocery store with a clean, app-store-style layout. Shoppers search and browse 17 basic foods such as bananas, eggs, milk, bread and rice, each shown as a rounded icon tile with name, size and an estimated price, and add them to a shopping bag with quantities and a total. White page with a search bar, category tabs, a green banner and green Add buttons.">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-  <nav class="nav">
-    <div class="nav-inner">
+  <div class="top">
+    <div class="topbar">
       <span class="logo">Apple Store</span>
-      <a href="#produce">Produce</a>
-      <a href="#dairy">Dairy &amp; Eggs</a>
-      <a href="#pantry">Pantry</a>
-      <a href="#bakery">Bakery</a>
+      <input class="search" id="search" type="search" placeholder="Search for food" aria-label="Search for food">
       <button class="bag-toggle" type="button" aria-label="Open bag">
         🛍️ <span class="bag-count" id="bag-count">0</span>
       </button>
     </div>
-  </nav>
+    <nav class="tabs">
+      <a href="#produce">Produce</a>
+      <a href="#dairy">Dairy &amp; Eggs</a>
+      <a href="#pantry">Pantry</a>
+      <a href="#bakery">Bakery &amp; Meat</a>
+    </nav>
+  </div>
 
   <div class="overlay" id="overlay" hidden></div>
   <aside class="bag" id="bag" aria-label="Your bag" hidden>
@@ -212,6 +215,8 @@
       </article>
     </div>
   </section>
+
+  <p class="no-results" id="no-results" hidden>No food matches your search.</p>
 
   <footer class="footer">
     <p>Demo store. Prices are estimates for display only.</p>
