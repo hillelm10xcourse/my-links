@@ -50,7 +50,16 @@ function render() {
 
     const art = document.createElement("span");
     art.className = "bag-art";
-    art.textContent = item.art;
+    // Use the product's picture from the page (emoji or drawing); fall back to the saved emoji.
+    const card = [...document.querySelectorAll(".card")].find(
+      (c) => c.querySelector("h3").textContent === item.name
+    );
+    const pic = card && card.querySelector(".art svg");
+    if (pic) {
+      art.append(pic.cloneNode(true));
+    } else {
+      art.textContent = item.art;
+    }
 
     const info = document.createElement("div");
     info.className = "bag-info";
@@ -103,7 +112,7 @@ function addFromCard(card) {
       name,
       unit: card.querySelector(".unit").textContent,
       price: parseFloat(card.querySelector(".price").textContent.replace("$", "")),
-      art: card.querySelector(".art").textContent,
+      art: card.querySelector(".art").textContent.trim() || "🛒",
       qty: 1,
     });
   }

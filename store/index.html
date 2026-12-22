@@ -41,7 +41,7 @@
   </aside>
 
   <header class="hero">
-    <h1>Store. <span>The simplest way to buy the food you love.</span></h1>
+    <h1>APPLE Store. <span>The simplest way to buy the food you love.</span></h1>
     <p class="note">Product names follow the Whole Foods Market produce page. Prices are approximate estimates, not live prices.</p>
   </header>
 
@@ -63,7 +63,32 @@
         <button class="buy" type="button">Add to Bag</button>
       </article>
       <article class="card">
-        <div class="art">🍎</div>
+        <div class="art">
+          <svg class="apple" viewBox="0 0 100 100" role="img" aria-label="Red apple">
+            <defs>
+              <radialGradient id="apple-skin" cx="38%" cy="38%" r="70%">
+                <stop offset="0%" stop-color="#ff6b5e"/>
+                <stop offset="55%" stop-color="#e0262b"/>
+                <stop offset="100%" stop-color="#a3121a"/>
+              </radialGradient>
+            </defs>
+            <!-- Fruit body: two rounded shoulders, slightly tapered base -->
+            <path d="M50 30
+                     C42 22 22 22 16 38
+                     C9 56 18 82 32 90
+                     C40 95 45 91 50 91
+                     C55 91 60 95 68 90
+                     C82 82 91 56 84 38
+                     C78 22 58 22 50 30 Z" fill="url(#apple-skin)"/>
+            <!-- Stem -->
+            <path d="M50 31 C50 22 52 15 56 9" stroke="#6b3f1d" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- Leaf -->
+            <path d="M55 17 C62 7 76 6 82 10 C76 20 64 23 55 17 Z" fill="#4caf3d"/>
+            <path d="M56 17 C64 14 72 12 80 10" stroke="#2f7d24" stroke-width="1.5" fill="none"/>
+            <!-- Shine -->
+            <ellipse cx="32" cy="46" rx="6" ry="11" fill="#fff" opacity="0.35" transform="rotate(-20 32 46)"/>
+          </svg>
+        </div>
         <h3>Organic Honeycrisp Apple</h3>
         <p class="unit">per lb</p>
         <p class="price">$3.49</p>

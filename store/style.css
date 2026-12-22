@@ -126,6 +126,13 @@ section h2 {
   margin-bottom: 16px;
 }
 
+.apple {
+  width: 1em;
+  height: 1em;
+  display: block;
+  margin: 0 auto;
+}
+
 .card h3 {
   font-size: 17px;
   font-weight: 600;
