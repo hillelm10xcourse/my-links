@@ -187,6 +187,12 @@ h1 {
 
 .card-description { margin: 0.5rem 0; }
 
+.card mark {
+  border-radius: 0.2rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 .card-url {
   margin: 0 0 1rem;
   color: var(--muted);

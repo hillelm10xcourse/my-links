@@ -115,6 +115,20 @@ function createCard(link) {
   return card;
 }
 
+// Shows text in element, with every match of query inside a <mark>.
+function showHighlighted(element, text, query) {
+  if (!query) {
+    element.textContent = text;
+    return;
+  }
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // The capture group makes split() keep the matches, at the odd positions.
+  const parts = text.split(new RegExp(`(${escaped})`, 'gi'));
+  element.replaceChildren(
+    ...parts.map((part, i) => (i % 2 ? createElement('mark', '', part) : part)),
+  );
+}
+
 function applyFilters() {
   const query = searchInput.value.trim().toLowerCase();
   let visible = 0;
@@ -126,6 +140,8 @@ function applyFilters() {
       link.description.toLowerCase().includes(query);
     element.hidden = !(inCategory && inText);
     if (!element.hidden) visible += 1;
+    showHighlighted(element.querySelector('h2 a'), link.title, query);
+    showHighlighted(element.querySelector('.card-description'), link.description, query);
   }
 
   statusText.textContent = visible
